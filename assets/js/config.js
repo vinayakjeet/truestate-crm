@@ -1,7 +1,7 @@
 // Single source of truth for constants used across form.js, dashboard.js, notify.js, scoring.js.
 // Never hand-retype these values elsewhere.
 
-export const APPS_SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzirmUYvNGVYcO8yjahr4HhjoyjyIuXkJwtTWx1jvWrKA7s9Ve84tjAhqkM0zSXFr7UOA/exec";
 
 // Escalation timing (ms)
 export const FIRST_CALL_MS = 2 * 60 * 1000; // 2 min
@@ -19,9 +19,9 @@ export const LOAN_TENURE_MONTHS = 240; // 20yr
 export const ASSUMED_DOWNPAYMENT_PCT = 0.2;
 
 // Agent passcode gate (demo-grade only, NOT real security — see README)
-// Default passcode: "truestate2026" — change this before sharing the repo.
-// Hash is SHA-256 hex of the passcode, checked client-side in gate.js via Web Crypto.
-export const AGENT_PASSCODE_HASH = "6bb913032e73c28989b86b696110095b4e7a81430bf7d803af1658a17a1abc54";
+// Hash is SHA-256 hex of the team passcode, checked client-side in gate.js via Web Crypto.
+// The plaintext passcode is not stored anywhere in this repo — see README for how to rotate it.
+export const AGENT_PASSCODE_HASH = "98e646848e7c955fe33a167e103b885c864189c046467fc280d9ed5ba9f33230";
 
 // Canonical field list — reused by form rendering, payload building, and the dashboard.
 // Never hand-retype field names elsewhere.

@@ -29,8 +29,9 @@ Apps Script Web App writing to a Google Sheet. Built from `TruEstate_CRM_Backlog
 
 Edit `assets/js/config.js`:
 - `APPS_SCRIPT_URL` — paste the Web App URL from step above.
-- `AGENT_PASSCODE_HASH` — SHA-256 hex of your chosen agent passcode. Default passcode is
-  `truestate2026`. To change it, compute the new hash (e.g. in a browser console:
+- `AGENT_PASSCODE_HASH` — SHA-256 hex of your chosen agent passcode. The plaintext passcode
+  is intentionally not written anywhere in this repo — only its hash. To set or rotate it,
+  compute the new hash (e.g. in a browser console:
   `crypto.subtle.digest('SHA-256', new TextEncoder().encode('yourpasscode'))` → hex-encode)
   and paste it in.
 

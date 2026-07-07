@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TruEstate — Agent CRM</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ===================== Passcode gate (demo-grade — see README) ===================== -->
+<div class="gate-screen" id="gate-screen">
+  <div class="gate-visual">
+    <svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#16295a"/>
+          <stop offset="100%" stop-color="#0b1730"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="600" fill="url(#gv)"/>
+      <polygon points="120,520 120,300 250,190 380,300 380,520" fill="#14b8a6" opacity="0.85"/>
+      <rect x="180" y="380" width="50" height="140" fill="#0b1730"/>
+      <rect x="270" y="340" width="34" height="34" fill="#0b1730"/>
+      <rect x="150" y="340" width="30" height="30" fill="#0b1730"/>
+      <circle cx="420" cy="120" r="42" fill="#f5b942" opacity="0.9"/>
+    </svg>
+    <div class="gate-brand">
+      <span class="logo-badge">TruEstate</span>
+      <h2>Agent Command Center</h2>
+      <p>Every lead, scored and escalated in real time. Log in to see who needs a call right now.</p>
+    </div>
+  </div>
+  <div class="gate-panel">
+    <div class="gate-card">
+      <div class="gate-tabs">
+        <div class="active">AGENT LOGIN</div>
+        <div>REQUEST ACCESS</div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Enter the shared team passcode to open the dashboard.</p>
+      <form id="gate-form">
+        <div class="gate-field">
+          <span class="ic">🔒</span>
+          <input type="password" id="passcode-input" placeholder="Passcode" autocomplete="off" autofocus>
+        </div>
+        <div class="gate-error" id="gate-error"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="gate-submit">Unlock Dashboard</button>
+      </form>
+      <p class="gate-hint">Demo-grade access control only — not a real security boundary. See README.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Dashboard ===================== -->
+<div class="app-shell" id="app-shell">
+  <div class="topbar">
+    <div class="brand">TruEstate<span class="dot">.</span> Agent CRM</div>
+    <div class="topbar-actions">
+      <span class="live-pill" id="live-pill"><span class="dot"></span> Live</span>
+      <button class="debug-btn" id="time-machine-btn">⏱ Time Machine</button>
+      <button class="btn btn-ghost" id="logout-btn">Log out</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <div class="stat-row" id="stat-row">
+      <div class="stat-card">
+        <div class="num" id="stat-total">0</div>
+        <div class="lbl">Total leads</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="num" id="stat-due">0</div>
+        <div class="lbl">Call due (2 min+)</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="num" id="stat-red">0</div>
+        <div class="lbl">Incomplete task (10 min+)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="stat-won">0</div>
+        <div class="lbl">Won</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-filter="ALL">All</button>
+        <button class="chip" data-filter="NEW">New</button>
+        <button class="chip" data-filter="CONTACTED">Contacted</button>
+        <button class="chip" data-filter="SITE_VISIT">Site Visit</button>
+        <button class="chip" data-filter="NEGOTIATION">Negotiation</button>
+        <button class="chip" data-filter="WON">Won</button>
+        <button class="chip" data-filter="LOST">Lost</button>
+        <button class="chip" data-filter="HOT">Hot (score ≥ 70)</button>
+      </div>
+    </div>
+
+    <div class="lead-table-wrap">
+      <table class="lead-table">
+        <thead>
+          <tr>
+            <th>Lead</th>
+            <th>Phone</th>
+            <th>Localities</th>
+            <th>Budget</th>
+            <th>Timeline</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Time since inquiry</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="lead-tbody">
+          <tr><td colspan="9" class="empty-state">Loading leads…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Digital Twin side panel ===================== -->
+<div id="side-panel-backdrop"></div>
+<div id="side-panel">
+  <div class="panel-head">
+    <span class="close-panel" id="close-panel">✕</span>
+    <div style="font-size:13px;opacity:0.7;">Digital Twin</div>
+    <h3 id="panel-name">—</h3>
+    <div id="panel-status"></div>
+  </div>
+  <div class="panel-body">
+    <div class="nba-box" id="panel-nba">—</div>
+    <div class="metric-grid">
+      <div class="metric-box"><div class="v" id="panel-score">0</div><div class="l">Lead score</div></div>
+      <div class="metric-box"><div class="v" id="panel-financeable">₹0</div><div class="l">Financeable budget</div></div>
+      <div class="metric-box"><div class="v" id="panel-timeline">—</div><div class="l">Timeline</div></div>
+      <div class="metric-box"><div class="v" id="panel-purpose">—</div><div class="l">Purpose</div></div>
+    </div>
+
+    <label style="font-size:13px;font-weight:600;color:var(--navy-800);">Notes</label>
+    <textarea id="note-input" placeholder="Add a note…"></textarea>
+    <button class="btn btn-primary" id="save-note-btn" style="margin-top:8px;">Save note</button>
+
+    <div style="margin-top:20px;">
+      <label style="font-size:13px;font-weight:600;color:var(--navy-800);">Objection history</label>
+      <div class="notes-list" id="panel-notes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lost-reason modal (lightweight, reuses side-panel backdrop) -->
+<div id="side-panel-backdrop-lost" style="position:fixed;inset:0;background:rgba(11,23,48,0.45);z-index:190;display:none;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:24px;max-width:360px;width:92vw;">
+    <h3 style="margin-top:0;">Mark as Lost</h3>
+    <p style="color:var(--ink-soft);font-size:14px;">A reason is required so we can track objections.</p>
+    <select id="lost-reason-select" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid var(--border);margin-bottom:10px;"></select>
+    <textarea id="lost-reason-other" placeholder="Add detail (optional)" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid var(--border);min-height:60px;"></textarea>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
+      <button class="btn btn-ghost" id="lost-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="lost-confirm-btn">Confirm Lost</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/gate.js"></script>
+<script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>
